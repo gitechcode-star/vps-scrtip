@@ -2,7 +2,7 @@
 
 Panel de administración para servicios de VPS, desarrollado en Bash. Permite gestionar usuarios SSH/WebSocket, V2Ray/Xray y servicios de red desde un menú interactivo.
 
-**Repositorio:** [gitechcode-star/oxgi-vps-script](https://github.com/gitechcode-star/oxgi-vps-script)
+**Repositorio:** [gitechcode-star/oxgi-vps-script](https://github.com/gitechcode-star/vps-scrtip)
 
 ## Funciones
 
@@ -38,7 +38,7 @@ Conéctate a la VPS por SSH y ejecuta:
 
 ```bash
 TMP_DIR="$(mktemp -d)"
-curl -fsSL https://github.com/gitechcode-star/oxgi-vps-script/archive/refs/heads/main.tar.gz \
+curl -fsSL https://github.com/gitechcode-star/vps-scrtip/archive/refs/heads/main.tar.gz \
   | tar -xz --strip-components=1 -C "$TMP_DIR"
 sudo bash "$TMP_DIR/install.sh"
 ```
@@ -67,7 +67,7 @@ Para actualizar el sistema, reconfigurar los servicios y puertos de OXGI y conse
 
 ```bash
 TMP_DIR="$(mktemp -d)"
-curl -fsSL https://github.com/gitechcode-star/oxgi-vps-script/archive/refs/heads/main.tar.gz \
+curl -fsSL https://github.com/gitechcode-star/vps-scrtip/archive/refs/heads/main.tar.gz \
   | tar -xz --strip-components=1 -C "$TMP_DIR"
 sudo bash "$TMP_DIR/update.sh"
 ```
