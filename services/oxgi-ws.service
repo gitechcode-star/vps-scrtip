@@ -1,0 +1,16 @@
+[Unit]
+Description=OXGI SSH over WebSocket gateway
+After=network.target ssh.service
+Wants=ssh.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /usr/local/bin/ws-stunnel 2090
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
