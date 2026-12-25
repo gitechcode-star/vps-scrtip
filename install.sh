@@ -106,9 +106,9 @@ check_for_update() {
         current_version=$(sed -n 's/^SCRIPT_VERSION="\([^"]*\)"/\1/p' "$SCRIPT_DIR/version.conf" | head -n 1)
     fi
     if command -v curl >/dev/null 2>&1; then
-        latest_version=$(curl -fsSL --connect-timeout 5 --max-time 15 "https://raw.githubusercontent.com/gitechcode-star/oxgi-vps-script/main/version.conf" 2>/dev/null | sed -n 's/^SCRIPT_VERSION="\([^"]*\)"/\1/p' | head -n 1)
+        latest_version=$(curl -fsSL --connect-timeout 5 --max-time 15 "https://raw.githubusercontent.com/gitechcode-star/vps-scrtip/main/version.conf" 2>/dev/null | sed -n 's/^SCRIPT_VERSION="\([^"]*\)"/\1/p' | head -n 1)
     elif command -v wget >/dev/null 2>&1; then
-        latest_version=$(wget -qO- --timeout=15 "https://raw.githubusercontent.com/gitechcode-star/oxgi-vps-script/main/version.conf" 2>/dev/null | sed -n 's/^SCRIPT_VERSION="\([^"]*\)"/\1/p' | head -n 1)
+        latest_version=$(wget -qO- --timeout=15 "https://raw.githubusercontent.com/gitechcode-star/vps-scrtip/main/version.conf" 2>/dev/null | sed -n 's/^SCRIPT_VERSION="\([^"]*\)"/\1/p' | head -n 1)
     fi
     if [[ -z "$latest_version" ]]; then
         echo -e "${RED}[ERROR] No pude consultar la versiÃ³n remota.${NC}"
@@ -491,11 +491,11 @@ systemctl enable fail2ban && systemctl restart fail2ban
 cat > /usr/local/oxgi/modules/menu-ui.sh << 'EOFUI'
 #!/bin/bash
 OXGI_LOGO="OXGI - VPS"
-OXGI_LOGO_LINE_1='  ___  __  __  ____ ___       ___   ___   ____  _______'
-OXGI_LOGO_LINE_2=' / _ \ \/ / / ___|_ \_|       \ \  /  /  |  _ \ |  ___|'
-OXGI_LOGO_LINE_3='| | | | \  / | |  _ | |   ___  \  V  /   | |_)  |___ \'
-OXGI_LOGO_LINE_4='| |_| | /  \ | |_| || |  |___|   | |  |  __/ ___) |'
-OXGI_LOGO_LINE_5=' \___/ /_/ \_\ \____|___|          |_|  |_|   |____/'
+OXGI_LOGO_LINE_1='  ___   __    __    _____    ___       ___   ___   ____   _______'
+OXGI_LOGO_LINE_2=' / _ \  \  \/  /   /  ___|  |   |      \ \  /  /  |  _ \  |  ___|'
+OXGI_LOGO_LINE_3='| | | |  \    /   |  |  _    | |   ___  \  V  /   | |_) | |___ \'
+OXGI_LOGO_LINE_4='| |_| |  /    \   |  |_| |   | |  |___|  \   /    |  __/   ___) |'
+OXGI_LOGO_LINE_5=' \___/  /_ /\__\   \_____|  |___|          V      |_|     |____/'
 OXGI_COLOR_RESET=$'\033[0m'
 OXGI_COLOR_BOLD=$'\033[1m'
 OXGI_COLOR_LINE=$'\033[38;5;63m'
